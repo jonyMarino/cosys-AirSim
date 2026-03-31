@@ -55,4 +55,6 @@ private:
     msr::airlib::Pose sensor_reference_frame_;
     const float draw_time_;
     const bool external_;
+    bool is_first_loop_ = true;
+    double previous_loop_time_ = 0.0;
 };

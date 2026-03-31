@@ -145,7 +145,6 @@ bool UnrealLidarSensor::getPointCloud(const msr::airlib::Pose& lidar_pose, const
 		point_cloud_draw_.assign(points_to_scan_with_one_laser * number_of_lasers, FVector());
 	}
 
-	// shoot lasers
 	for (uint32 i = 1; i <= points_to_scan_with_one_laser; ++i)
 	{
 		if (current_horizontal_angle_index_ == horizontal_angles_.Num() - 1) {
@@ -206,8 +205,6 @@ bool UnrealLidarSensor::getPointCloud(const msr::airlib::Pose& lidar_pose, const
 			}
 			});
 
-
-		
 		previous_horizontal_angle = horizontal_angles_[current_horizontal_angle_index_];
 	}
 
@@ -224,6 +221,15 @@ bool UnrealLidarSensor::getPointCloud(const msr::airlib::Pose& lidar_pose, const
 			);
 		}
 	}
+
+	const double current_loop_time = FPlatformTime::Seconds();
+	if (!is_first_loop_)
+	{
+		UE_LOG(LogTemp, Display, TEXT("[Lidar] Time between loops: %.4f s"), current_loop_time - previous_loop_time_);
+	}
+	is_first_loop_ = false;
+	previous_loop_time_ = current_loop_time;
+
 	return refresh;
 }
 
